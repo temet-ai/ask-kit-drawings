@@ -104,5 +104,5 @@ it passed 8 of 8 on Gemini 4 Hydrogen (low), with a median of 24 s and 4 REPL ce
 The reader was also tried on a real 17-page US construction document set exported from CAD (houseplans.com's
 sample, not in this repository): rotated Letter pages with up to 36,000 drawn pieces each. It read every
 sheet's number and date, its `NOT FOR CONSTRUCTION` stamp, and its `1/4" = 1'-0"` scale. Its written
-dimensions agree with each other at 1:155, so the sheets are printed smaller than they were drawn: the scale
-check says so and gives that ratio to read them with.
+dimensions agree with each other at 1:157.1, which is 1:48 drawn for a 36-inch sheet and printed on 11-inch
+Letter: the scale check says the sheets are printed smaller than drawn and gives that ratio to read them with.

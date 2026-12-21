@@ -643,6 +643,9 @@ def cmd_scale(a):
         n = sum(any(abs(math.log(u / v)) < .02 for u in r["implied"]) for r in checked)
         if cluster is None or n > cluster[1]:
             cluster = (v, n)
+    if cluster:                                                               # the ratio: the median of the agreeing figures
+        near_ = sorted(u for r in checked for u in r["implied"] if abs(math.log(u / cluster[0])) < .02)
+        cluster = (near_[len(near_) // 2], cluster[1])
     verdict = None
     if top:
         verdict = f"{votes[top]} of {len(checked)} written figures measure at 1:{top:g} against the line they sit on" + (

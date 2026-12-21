@@ -52,7 +52,7 @@ collinear pieces joined across gaps under 5.5 mm of paper, step, length, pen, co
 dimension, millimetres or feet and inches, against the straight pieces under it, or a pair of pieces with the
 figure in their gap; every standard metric or imperial scale within 2% is a vote, and the scale with most
 figures wins, unless more figures agree with each other on a ratio that is no standard scale, which means the
-sheet is printed at another size than drawn), `stair` (runs of three or more evenly spaced
+sheet is printed at another size than drawn; that ratio is the median of the agreeing figures), `stair` (runs of three or more evenly spaced
 parallel lines of one length and pen), `sheets` (paper size, line count, scan or not, the title block read by
 words: a status word on a labelled line or a short line of its own, not in the title's font or left over from
 a title, and a `NOT FOR CONSTRUCTION` stamp anywhere as INFORMATION; paper sizes ISO A and US; drawing number, revision, dates read day first (month first on US paper), scales

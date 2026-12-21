@@ -35,6 +35,9 @@ How to work:
 - The scale written in a title block is a guess until a written dimension agrees with the lines: `scale`
   checks every figure. A scale stated for another paper size (`1:50 @ A1` printed on A3) is turned into the
   scale on this paper. Pass `scale` only when the kit's own is wrong, and say why.
+- A sheet printed at another size than it was drawn for (`scale` gives `agreeAt` off every standard scale)
+  is read at that ratio, which is good to about 2%. There the written dimensions are the sizes; use the lines
+  to place things and to find which figure belongs to what, and say which sizes are measured.
 - Levels: one floor is zero and every other level is written against it, all from one source. Sheets of
   different statuses can carry different figures for the same floor.
 - A page with few lines and a picture on it is a scan (`sheets` says so). Read what a crop shows and say that
