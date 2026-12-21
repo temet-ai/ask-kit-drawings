@@ -1,0 +1,50 @@
+id = "temet.drawings"
+name = "drawings"
+version = "0.1.0"
+min_ask_kit = "0.2.0"
+platforms = ["linux", "macos"]
+requires = ["python3"]
+says = "architects' and engineers' CAD drawings in PDF (houses, sheds, extensions, fit-outs), read exactly from the PDF's vectors: sizes and spans between wall faces, wall thicknesses, openings, levels, stair risers, treads and goings, counts, written figures, labels and notes, each with the sheet, status and date it comes from; which of two sheets that disagree counts (the owner's word, then CONSTRUCTION, TENDER, COUNCIL, INFORMATION, then the later date); a drawing set's sheets and title blocks (number, status, revision, date, scale) and whether a page is a scan; the scale checked against the written dimensions; cataloging a set into views (plans, sections, elevations, details) with a page to browse them; registering a view to a model's coordinates; and sharp crops with a millimetre ruler to look at"
+keywords = ["architect'?s? (pdf|drawings?|plans?)", "engineer'?s? (pdf|drawings?)", "floor ?plans?", "site plan", "sections? [a-z]-[a-z]", "elevation drawings?", "title block", "risers?", "treads?", "stair (going|rise)", "drawing set", "cad (pdf|drawings?)", "(construction|tender|council) (drawing|sheet)s?", "panels\\.json", "reading\\.md"]
+patterns = [
+  '\b(floor ?plan|site plan|title block|drawing set)\b.*\b(pdf|sheet|drawing|wide|long|thick|high|level|scale|status|views?)\b',
+  '\b(architect|engineer)\w*.{0,40}\b(pdf|drawings?|plans?|sheets?)\b',
+  '\brisers?\b.*\b(treads?|goings?)\b',
+  '\b(wall thickness|ffl|finished floor level)\b.*\b(drawing|sheet|plan|section)\b',
+]
+route_hint = "what an architect's or engineer's CAD drawing PDF says (a size, a span between wall faces, a level, an opening, a stair's risers and goings, a count, a written figure or note, with its sheet), which of two disagreeing sheets counts, the sheets and title blocks of a drawing set, whether its scale holds, cataloging its views, and registering a view to a model are drawings; it reads the PDF's own lines and text, so an ordinary PDF document (a report, invoice, paper, manual) is not drawings, nor is a 3D model's own geometry, nor is making a new picture, illustration, sketch or render of a building"
+cite = "the PDF and page (or the view's name), the sheet number, status, revision and date, and positions in the view's real millimetres"
+instructions = "instructions.md"
+acts = [
+  "drawings.writeCatalog",
+  "drawings.register",
+  "drawings.record",
+]
+reads = ["pdftotext", "pdfinfo", "pdftoppm", "pdfimages", "mutool"]
+fits = ["*.pdf", "panels.json"]
+
+[[settings]]
+key = "DRAWINGS_CWD"
+about = "the folder the calling agent works in: relative paths in a question count from it; found with pwd"
+detect = ["pwd"]
+
+[[build]]
+command = ["bash", "build.sh"]
+
+[[sources]]
+kind = "module"
+name = "drawings"
+module = "drawings.mjs"
+api = "api.d.ts"
+
+[[roles]]
+name = "drawing-reader"
+when = "a question about what the drawings say: a size, a span, a wall, an opening, a level, a stair, a count, a note, or two sheets that disagree"
+patterns = ["\\b(how (wide|long|thick|high|deep|tall|many)|what (size|level|height|width))\\b", "\\b(stairs?|risers?|treads?|landing)\\b", "\\b(disagree|clash|differ)\\w*\\b"]
+instructions = "roles/drawing-reader.md"
+
+[[roles]]
+name = "cataloger"
+when = "a request to catalog a drawing set into views, to list its sheets and what each holds, or to register a view to a model"
+patterns = ["\\bcatalog\\w*\\b", "\\bregist\\w*\\b.*\\b(view|sheet|model)\\b", "\\bpanels\\.json\\b", "\\bwhich (views|sheets)\\b"]
+instructions = "roles/cataloger.md"

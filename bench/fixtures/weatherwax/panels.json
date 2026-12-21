@@ -1,0 +1,6 @@
+[
+ {"name": "ground-floor", "title": "Ground floor", "group": "floor-plans", "source": "sheets/weatherwax-cottage_p1.png", "box_px": [236, 118, 1535, 1180], "status": "CONSTRUCTION, W-01, 1:50"},
+ {"name": "loft", "title": "Loft", "group": "floor-plans", "source": "sheets/weatherwax-cottage_p2.png", "box_px": [236, 206, 620, 1120], "status": "CONSTRUCTION, W-02, 1:50"},
+ {"name": "section-a-a", "title": "Section A-A", "group": "sections", "source": "sheets/weatherwax-cottage_p2.png", "box_px": [980, 130, 1100, 900], "status": "CONSTRUCTION, W-02, 1:50"},
+ {"name": "site", "title": "Site and garden", "group": "floor-plans", "source": "sheets/weatherwax-cottage_p3.png", "box_px": [236, 59, 1300, 1180], "status": "CONSTRUCTION, W-03, 1:100"}
+]
