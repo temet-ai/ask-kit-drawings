@@ -1,6 +1,7 @@
 // The kit's module and scripts on the bench fixtures, with no model: node test/drawings.test.mjs
 // Needs the kit's .venv (bash build.sh). Writes only into a temporary folder.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -20,8 +21,19 @@ assert.deepEqual(sheets.pages.map((p) => p.number), ["W-01", "W-02", "W-03"]);
 assert.equal(sheets.pages[2].scales[0], "1:100");
 assert.deepEqual(sheets.pages[1].views, ["loft", "section-a-a"]);
 
-const counts = (await run("sheets", { set: shed })).counts;
+const shedSheets = await run("sheets", { set: shed });
+const counts = shedSheets.counts;
 assert.deepEqual(counts.map((c) => `${c.sheet} ${c.revision} ${c.status}`), ["S-01 C CONSTRUCTION", "S-01 A TENDER", "E-01 A INFORMATION"]);
+
+// A CAD sheet with few lines is not a scan; a page that is only a picture is.
+assert.equal(shedSheets.pages.find((p) => p.number === "E-01").kind, "vector, few lines");
+assert.deepEqual(shedSheets.scans, []);
+const scan = path.join(tmp, "scan.pdf");
+execFileSync(drawings.python, ["-c", `import pymupdf, sys
+d = pymupdf.open(); p = d.new_page()
+x = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 40, 40)); x.clear_with(200)
+p.insert_image(p.rect, pixmap=x); d.save(sys.argv[1])`, scan]);
+assert.deepEqual((await run("sheets", { set: scan })).scans, ["scan.pdf p1"]);
 
 const found = await run("find", { set: shed, pattern: "^(3000|3600)$" });
 assert.equal(found.sheets[0].hits[0].text, "3600");

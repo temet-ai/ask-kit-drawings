@@ -37,8 +37,9 @@ declare const drawings: {
   script: string;        // drawings.py, which every call runs; `${drawings.python} ${drawings.script} --help` lists its commands
   stateDir: string;      // where crops and sheet pictures go unless out is given
 
-  // Every page of every PDF in a set (or one PDF): paper size, how many lines (a page with few lines is a scan:
-  // ask for the CAD export), the title block, and the cataloged views on it. rule: which drawing counts.
+  // Every page of every PDF in a set (or one PDF): paper size, how many lines, the title block, and the cataloged
+  // views on it. kind: "vector"; "vector, few lines", a text page or a small drawing, not a scan; or "a picture
+  // only: ...", a scan: ask for the CAD export. rule: which drawing counts.
   sheets(set?: string): Promise<{ set: string; catalog: string | null; views: number; rule: string;
     pages: ({ pdf: string; page: number; paper: string; rotation: number; lines: number; texts: number; kind: string; views: string[] } & TitleBlock)[] }>;
 

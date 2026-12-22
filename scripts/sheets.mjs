@@ -15,5 +15,5 @@ export default async function ({ drawings }, { set = "." } = {}) {
   }));
   const counts = [...r.pages].sort((a, b) => b.rank - a.rank || String(b.date ?? "").localeCompare(String(a.date ?? "")))
     .map((p) => ({ sheet: p.number, pdf: p.pdf, page: p.page, status: p.status, revision: p.revision, date: p.date }));
-  return { set: r.set, catalog: r.catalog, views: r.views, counts, pages, scans: pages.filter((p) => p.kind !== "vector").map((p) => `${p.pdf} p${p.page}`), rule: r.rule };
+  return { set: r.set, catalog: r.catalog, views: r.views, counts, pages, scans: pages.filter((p) => !p.kind.startsWith("vector")).map((p) => `${p.pdf} p${p.page}`), rule: r.rule };
 }
